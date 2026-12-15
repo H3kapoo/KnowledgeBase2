@@ -1,18 +1,24 @@
 # Git / Github
 
-### 1. [Status of a local repo:](#status-of-a-local-repo)
+### 1. [Initialize a git repo locally](#1-initialize-a-git-repo-locally)
+In the folder you want git to be initialized:
+```bash
+$ git init
+```
+
+### 2. [Status of a local repo:](#status-of-a-local-repo)
 ```bash
 $ git status
 ```
 
-### 2. [Committing the changes to the tree (not remotely):](#committing-changes-locally)
+### 3. [Committing the changes to the tree (not remotely):](#committing-changes-locally)
 ```bash
 $ git commit -m "for inline messages"
 OR
 $ git commit -F message_file_path_for_complex_message
 ```
 
-### 3. [Push to remote repo (github usually):](#push-to-remote-repo)
+### 4. [Push to remote repo (github usually):](#push-to-remote-repo)
 ```bash
 $ git push -u <remote_name> <branch_name>
 ```
@@ -21,13 +27,13 @@ Example:
 $ git push -u origin master
 ```
 
-### 4. [Configuring local git details globally:](#configuring-local-git-globally)
+### 5. [Configuring local git details globally:](#configuring-local-git-globally)
 ```bash
 $ git config --global user.email "email_here"
 $ git config --global user.name "github_name"
 ```
 
-### 5. [Add, Modify or remove a remote:](#add-modify-remove-remote)
+### 6. [Add, Modify or remove a remote:](#add-modify-remove-remote)
 Inspect remotes:
 ```bash
 $ git remote -v
@@ -51,7 +57,7 @@ $ git remote set-url origin https://github.com/<github_name>/<reponame>.git
 The url can a be ```https``` or ```ssh``` path. <br/>
 SSH is preferrabe as it doesn't require to input the password for each push. <br/>
 
-### 6. [Adding SSH Key to github:](#adding-ssh-key-to-github)
+### 7. [Adding SSH Key to github:](#adding-ssh-key-to-github)
 Generating a SSH key is addressed in [Security](/pages/security.md#generating-ssh-key). <br/>
 Go to ```Profile -> Settings -> SSH and CPG Keys -> New SSH Key``` and paste the contents of the generated .pub SSH Key.
 
@@ -70,7 +76,7 @@ Now you can push directly via SSH.
 
 > **_NOTE_**: Your remote url needs to be the SSH one for this to work, **not** the HTTPS one.
 
-### 7. [Merge vs Rebase](#merge-vs-rebase)
+### 8. [Merge vs Rebase](#merge-vs-rebase)
 Merge will just create a new commit on top of the destination branch and will contain the changes from the commits of the source branch. <br/>
 The destination branch knows about the source branch and where the merge occured. <br/>
 Merging doesn't keep the history linear.
@@ -110,7 +116,7 @@ for each commit in (2) resulting in (1+2).
 <img width="1270" height="720" alt="merge_rebase" src="../assets/merge_rebase.png" />
 </details>
 
-### 8. [Fetch changes](#fetch-changes)
+### 9. [Fetch changes](#fetch-changes)
 Pull down changes into currently active branch from a remote branch but **do not apply** them. <br/>
 HEAD pointer doesn't move. <br/>
 To later apply the changes, ```git rebase``` or ```git merge``` shall be used.
@@ -118,7 +124,7 @@ To later apply the changes, ```git rebase``` or ```git merge``` shall be used.
 $ git fetch <remote-name>
 ```
 
-### 9. [Pull changes](#pull-changes)
+### 10. [Pull changes](#pull-changes)
 Pull down changes into currently active branch from a remote branch and try to apply them. <br/>
 A strategy for doing so will be required. Either ```merge``` or ```rebase```. </br>
 Refer to [Merge vs Rebase](#merge-vs-rebase) for what strategy is best for you.
@@ -128,7 +134,7 @@ OR
 $ git pull <remote-name> --merge
 ```
 
-### 10. [Creating and deleting braches](#creating-and-deleting-branches)
+### 11. [Creating and deleting braches](#creating-and-deleting-branches)
 ```bash
 $ git branch <new-branch-name>
 ```
@@ -147,7 +153,7 @@ AND/OR
 $ git push -d <remote-name> <branch-name>
 ```
 
-### 11. [Stashing changes](#stashing-changes)
+### 12. [Stashing changes](#stashing-changes)
 See a list of current stashes and the modified files:
 ```bash
 $ git stash list
@@ -170,7 +176,7 @@ OR
 $ git stash clear
 ```
 
-### 12. [Change default terminal editor](#change-default-terminal-editor)
+### 13. [Change default terminal editor](#change-default-terminal-editor)
 Change the default VIM text editor to some new one, like ```nano``` or ```nvim```.
 ```bash
 $ git config --global code-editor "<new-editor-command>" 
