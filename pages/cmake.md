@@ -13,6 +13,7 @@ add_executable(${PROJECT_NAME} main.cpp)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 ```
+> **_NOTE_**: Add those after ```project``` has been declared.
 
 ### 3. [Force enable color output for Ninja](#enable-color-for-ninja)
 There's a problem with ```Ninja``` generator which makes it that no colors show on compile. This fixes it.
